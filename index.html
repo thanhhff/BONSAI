@@ -153,22 +153,13 @@
     .delay-3 { transition-delay: 0.24s; }
     .delay-4 { transition-delay: 0.32s; }
 
-    /* Hero with ambient 3D particle canvas */
+    /* Hero */
     .hero {
       position: relative;
       padding: 3.5rem 0 2.9rem;
       background: radial-gradient(circle at 50% -15%, #e5f3eb 0%, #ffffff 64%);
       text-align: center;
       overflow: hidden;
-    }
-    #hero-bg-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.6;
     }
     .venue-pill {
       display: inline-flex;
@@ -315,17 +306,52 @@
     .stat-value.accent { color: var(--accent); }
     .stat-label { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 
-    /* Interactive 3D Live Demo Viewer */
+    /* Interactive Synchronized Side-by-Side 3D Showcase */
     .demo-shell {
       background: #0d1612;
       border: 1px solid #22362c;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 18px 48px rgba(13, 22, 18, 0.2);
+      box-shadow: 0 18px 48px rgba(13, 22, 18, 0.22);
       color: #e6f0ea;
     }
+    .demo-top-tabs {
+      padding: 0.85rem 1.25rem;
+      background: #0f1b15;
+      border-bottom: 1px solid #22362c;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .view-mode-switch {
+      display: inline-flex;
+      background: #172920;
+      border: 1px solid #2a4236;
+      border-radius: 999px;
+      padding: 0.22rem;
+      gap: 0.2rem;
+    }
+    .view-mode-btn {
+      border: none;
+      background: transparent;
+      color: #a9c2b4;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .view-mode-btn.active {
+      background: #2d6a4f;
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(45, 106, 79, 0.4);
+    }
     .demo-header {
-      padding: 0.95rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       background: #122019;
       border-bottom: 1px solid #22362c;
       display: flex;
@@ -341,21 +367,21 @@
       gap: 0.4rem;
     }
     .demo-label {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #8ba897;
       font-weight: 700;
-      margin-right: 0.25rem;
+      margin-right: 0.2rem;
     }
     .pill-btn {
       border: 1px solid #2a4236;
       background: #172920;
       color: #cfe0d6;
-      padding: 0.38rem 0.82rem;
+      padding: 0.36rem 0.8rem;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -369,73 +395,104 @@
       background: #2d6a4f;
       border-color: #52b788;
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(82, 183, 136, 0.3);
+      box-shadow: 0 0 12px rgba(82, 183, 136, 0.3);
     }
     .pill-btn.active-accent {
       background: #b45309;
       border-color: #f59e0b;
       color: #ffffff;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
     }
 
-    .demo-stage {
+    .demo-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0b120e;
       position: relative;
-      width: 100%;
-      height: 470px;
-      background: radial-gradient(circle at 50% 45%, #16241d 0%, #0b120e 100%);
+    }
+    .demo-pane {
+      position: relative;
+      height: 440px;
+      background: radial-gradient(circle at 50% 48%, #16241d 0%, #0b120e 100%);
       cursor: grab;
       user-select: none;
+      touch-action: pan-y;
     }
-    .demo-stage:active { cursor: grabbing; }
-    #pc-canvas {
+    .demo-pane:first-child {
+      border-right: 1px solid #22362c;
+    }
+    .demo-pane:active { cursor: grabbing; }
+    .demo-pane canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
-    .demo-hud-top {
+    .pane-hud {
       position: absolute;
-      top: 1rem;
-      left: 1rem;
-      right: 1rem;
+      top: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.5rem;
       pointer-events: none;
     }
     .hud-badge {
-      background: rgba(13, 22, 18, 0.8);
+      background: rgba(11, 18, 14, 0.84);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(116, 198, 157, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 10px;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.84rem;
+      padding: 0.48rem 0.82rem;
+      font-size: 0.82rem;
       color: #e9f5ee;
+    }
+    .hud-badge.is-baseline {
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .hud-badge.is-bonsai {
+      border-color: rgba(52, 211, 153, 0.6);
     }
     .hud-badge .hud-mode {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       display: block;
     }
     .hud-badge .hud-metric {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: #95d5b2;
-    }
-    .hud-badge.is-bonsai {
-      border-color: rgba(245, 158, 11, 0.55);
+      font-size: 0.78rem;
+      color: #fca5a5;
     }
     .hud-badge.is-bonsai .hud-metric {
-      color: #fcd34d;
+      color: #6ee7b7;
     }
-    .hud-hint {
-      background: rgba(13, 22, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .gain-pill {
+      background: rgba(180, 83, 9, 0.92);
+      border: 1px solid #fbbf24;
+      color: #ffffff;
       border-radius: 999px;
-      padding: 0.34rem 0.75rem;
-      font-size: 0.75rem;
-      color: #9fb5a8;
+      padding: 0.3rem 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.4);
+    }
+    .vs-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      background: #0d1612;
+      border: 1px solid #3c5c4b;
+      color: #d8ece1;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.34rem 0.56rem;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
     .demo-progress-track {
       height: 3px;
@@ -448,7 +505,7 @@
       background: linear-gradient(90deg, #52b788, #f59e0b);
     }
     .demo-footer {
-      padding: 0.85rem 1.25rem;
+      padding: 0.82rem 1.25rem;
       background: #122019;
       border-top: 1px solid #22362c;
       display: flex;
@@ -456,6 +513,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #a8c2b3;
+    }
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      font-size: 0.79rem;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
     }
 
     /* Figures */
@@ -496,7 +573,7 @@
       font-size: 1.0rem;
       color: #24332a;
       text-align: justify;
-      max-width: 940px;
+      max-width: 100%;
     }
 
     /* Feature cards */
@@ -742,10 +819,34 @@
     }
 
     @media (max-width: 860px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 2.4rem 0; }
+      .hero { padding: 2.3rem 0 2.0rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
       .cards-3, .roadmap, .savings-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .demo-stage { height: 370px; }
+      .demo-dual-grid { grid-template-columns: 1fr; }
+      .demo-pane { height: 270px; }
+      .demo-pane:first-child { border-right: none; border-bottom: 1px solid #22362c; }
+      .vs-pill { display: none; }
+      .demo-top-tabs, .demo-header, .demo-footer { padding: 0.72rem 0.9rem; }
+      .view-mode-switch { width: 100%; justify-content: center; }
+      .view-mode-btn { flex: 1; text-align: center; padding: 0.45rem 0.65rem; font-size: 0.78rem; }
+      .pill-btn { padding: 0.44rem 0.78rem; font-size: 0.78rem; min-height: 36px; }
+      .tab-bar { display: flex; width: 100%; border-radius: 14px; }
+      .tab-btn { flex: 1; text-align: center; padding: 0.5rem 0.65rem; font-size: 0.8rem; border-radius: 10px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 0.9rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .abstract-text { text-align: left; font-size: 0.96rem; }
+      .demo-pane { height: 245px; }
+      .pane-hud { top: 0.6rem; left: 0.6rem; right: 0.6rem; }
+      .hud-badge { padding: 0.36rem 0.62rem; font-size: 0.74rem; }
+      .hud-badge .hud-mode { font-size: 0.78rem; }
+      .hud-badge .hud-metric { font-size: 0.72rem; }
+      .gain-pill { padding: 0.24rem 0.56rem; font-size: 0.72rem; }
+      .btn { padding: 0.54rem 0.95rem; font-size: 0.84rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -775,7 +876,6 @@
 
   <!-- Hero Section -->
   <header class="hero">
-    <canvas id="hero-bg-canvas" aria-hidden="true"></canvas>
     <div class="container">
       <div class="venue-pill">Under Review &middot; Extension of ForestMamba (BMVC 2026 Sustainability Award)</div>
       <h1>Unified Automatic and Promptable Tree Instance Segmentation of 3D Forest Point Clouds with State Space Models</h1>
@@ -847,38 +947,85 @@
     </div>
   </header>
 
-  <!-- Interactive Real-Data 3D Animation Showcase -->
+  <!-- Interactive Synchronized Side-by-Side 3D Comparison -->
   <section id="demo" class="alt">
     <div class="container">
-      <h2 class="reveal">Interactive 3D Forest Animation</h2>
-      <p class="reveal" style="color: var(--muted); margin-bottom: 1.2rem; max-width: 860px;">
-        Explore real test-plot LiDAR predictions across all three platforms (<strong>ULS NIBIO</strong>, <strong>TLS BlueCat</strong>, and cross-dataset <strong>MLS LAUTx</strong>).
-        Watch the automatic slab-scan transition from raw input to ForestMamba, BONSAI (Auto), and BONSAI (Refined, 1 click), or drag to orbit in 3D.
+      <h2 class="reveal">Interactive 3D Comparison: Why BONSAI?</h2>
+      <p class="reveal" style="color: var(--muted); margin-bottom: 1.2rem;">
+        Compare <strong>Baselines (Left)</strong> vs. <strong>BONSAI (Right)</strong> rotating in locked 3D sync.
+        Start with <strong>Zoomed Per-Tree Refinement</strong> to watch BONSAI split merged crowns and recover missed sub-canopy trees with 1&ndash;2 clicks, or switch to <strong>Full-Plot Error Highlighting</strong> across ULS, TLS, and cross-dataset MLS.
       </p>
 
       <div class="demo-shell reveal">
-        <div class="demo-header">
+        <div class="demo-top-tabs">
+          <div class="view-mode-switch">
+            <button class="view-mode-btn active" data-view="zoom" type="button">Zoomed Per-Tree Strength</button>
+            <button class="view-mode-btn" data-view="scene" type="button">Full-Plot Side-by-Side (ULS / TLS / MLS)</button>
+          </div>
           <div class="demo-controls-group">
-            <span class="demo-label">Scene</span>
+            <button class="pill-btn active" id="btn-animate" type="button">Refine Animation: ON</button>
+            <button class="pill-btn active" id="btn-autorotate" type="button">Spin: ON</button>
+            <button class="pill-btn" id="btn-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
+            <button class="pill-btn" id="btn-zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button class="pill-btn" id="btn-reset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- Controls for Zoomed Per-Tree View -->
+        <div class="demo-header" id="controls-zoom">
+          <div class="demo-controls-group">
+            <span class="demo-label">Case</span>
+            <button class="pill-btn active-accent" data-tree="lautx_tree" type="button">LAUTx (MLS): Recover Missed Tree</button>
+            <button class="pill-btn" data-tree="bluecat_tree" type="button">BlueCat (TLS): Recover Understory</button>
+            <button class="pill-btn" data-tree="nibio_tree" type="button">NIBIO (ULS): Remove Stem Merge</button>
+          </div>
+          <div class="demo-controls-group">
+            <span class="demo-label">Left Baseline</span>
+            <button class="pill-btn active" data-base-zoom="fm" type="button">ForestMamba</button>
+            <button class="pill-btn" data-base-zoom="ff" type="button">ForestFormer3D</button>
+            <button class="pill-btn" data-base-zoom="sat" type="button">SelectAnyTree</button>
+          </div>
+        </div>
+
+        <!-- Controls for Full-Plot View -->
+        <div class="demo-header" id="controls-scene" style="display: none;">
+          <div class="demo-controls-group">
+            <span class="demo-label">Plot</span>
             <button class="pill-btn active" data-scene="nibio" type="button">NIBIO (ULS)</button>
             <button class="pill-btn" data-scene="bluecat" type="button">BlueCat (TLS)</button>
             <button class="pill-btn" data-scene="lautx" type="button">LAUTx (MLS Cross-dataset)</button>
           </div>
           <div class="demo-controls-group">
-            <button class="pill-btn active" id="btn-autocycle" type="button">Auto-Cycle: ON</button>
-            <button class="pill-btn active" id="btn-autorotate" type="button">Spin: ON</button>
-            <button class="pill-btn" id="btn-reset" type="button">Reset View</button>
+            <span class="demo-label">Left Baseline</span>
+            <button class="pill-btn active" data-base-scene="fm" type="button">ForestMamba</button>
+            <button class="pill-btn" data-base-scene="ff" type="button">ForestFormer3D</button>
+            <button class="pill-btn active-accent" id="btn-diffonly" type="button">Highlight Fixed Trees: ON</button>
           </div>
         </div>
 
-        <div class="demo-stage" id="demo-stage">
-          <canvas id="pc-canvas"></canvas>
-          <div class="demo-hud-top">
-            <div class="hud-badge" id="hud-badge">
-              <span class="hud-mode" id="hud-mode">Loading 3D LiDAR plots...</span>
-              <span class="hud-metric" id="hud-metric">Real FOR-instanceV2 &amp; LAUTx predictions</span>
+        <!-- Synchronized Dual 3D Viewports -->
+        <div class="demo-dual-grid" id="demo-dual-grid">
+          <div class="demo-pane" id="pane-left">
+            <canvas id="pc-left"></canvas>
+            <div class="pane-hud">
+              <div class="hud-badge is-baseline">
+                <span class="hud-mode" id="hud-left-title">Loading 3D LiDAR...</span>
+                <span class="hud-metric" id="hud-left-metric">Baseline</span>
+              </div>
             </div>
-            <div class="hud-hint">Drag to orbit &middot; Scroll to zoom</div>
+          </div>
+
+          <div class="vs-pill">VS</div>
+
+          <div class="demo-pane" id="pane-right">
+            <canvas id="pc-right"></canvas>
+            <div class="pane-hud">
+              <div class="hud-badge is-bonsai">
+                <span class="hud-mode" id="hud-right-title">BONSAI (Proposed)</span>
+                <span class="hud-metric" id="hud-right-metric">Loading...</span>
+              </div>
+              <span class="gain-pill" id="hud-gain">+0.00</span>
+            </div>
           </div>
         </div>
 
@@ -887,14 +1034,19 @@
         </div>
 
         <div class="demo-footer">
-          <div class="demo-controls-group">
-            <span class="demo-label">Stage</span>
-            <button class="pill-btn" data-mode="raw" type="button">1. Input Scan</button>
-            <button class="pill-btn" data-mode="fm" type="button">2. ForestMamba (Auto)</button>
-            <button class="pill-btn" data-mode="bon" type="button">3. BONSAI (Auto)</button>
-            <button class="pill-btn active-accent" data-mode="ref" type="button">4. BONSAI (Refined, 1 click)</button>
-            <button class="pill-btn" data-mode="gt" type="button">Ground Truth</button>
+          <div class="legend-inline" id="legend-zoom">
+            <span class="legend-item"><span class="swatch" style="background:#22c55e;"></span>True Positive (Correct)</span>
+            <span class="legend-item"><span class="swatch" style="background:#ef4444;"></span>False Positive (Merged Leak)</span>
+            <span class="legend-item"><span class="swatch" style="background:#3b82f6;"></span>False Negative (Missed)</span>
+            <span class="legend-item"><span class="swatch" style="background:#ffe600; border-radius:50%;"></span>+ Positive Click</span>
+            <span class="legend-item"><span class="swatch" style="background:#f97316; border-radius:50%;"></span>&times; Negative Click</span>
           </div>
+          <div class="legend-inline" id="legend-scene" style="display: none;">
+            <span class="legend-item"><span class="swatch" style="background:#ef4444;"></span>Missed / Merged by Baseline</span>
+            <span class="legend-item"><span class="swatch" style="background:#22c55e;"></span>Recovered Cleanly by BONSAI</span>
+            <span class="legend-item"><span class="swatch" style="background:#4b5d53;"></span>Matched Trees (Context)</span>
+          </div>
+          <span style="font-size: 0.76rem; color: #8ba897;">Drag either panel to orbit both in sync &middot; Scroll to zoom</span>
         </div>
       </div>
     </div>
@@ -1186,67 +1338,7 @@
       progressEl.style.width = pct.toFixed(2) + '%';
     }, { passive: true });
 
-    /* 2. Ambient hero LiDAR canopy particles */
-    (function initHeroParticles() {
-      const canvas = document.getElementById('hero-bg-canvas');
-      if (!canvas || reducedMotion) return;
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, mx = 0, my = 0;
-      const pts = [];
-      const colors = ['#2d6a4f', '#52b788', '#1b4d3e', '#d97706', '#74c69d'];
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener('resize', resize);
-      window.addEventListener('mousemove', (e) => {
-        mx = (e.clientX / window.innerWidth - 0.5) * 18;
-        my = (e.clientY / window.innerHeight - 0.5) * 12;
-      }, { passive: true });
-
-      for (let i = 0; i < 95; i++) {
-        pts.push({
-          x: Math.random(),
-          y: Math.random(),
-          r: 1.4 + Math.random() * 2.4,
-          vx: (Math.random() - 0.5) * 0.00022,
-          vy: -0.00012 - Math.random() * 0.00022,
-          c: colors[i % colors.length],
-          a: 0.18 + Math.random() * 0.35,
-          depth: 0.4 + Math.random() * 0.9
-        });
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
-          if (p.x < -0.04) p.x = 1.04;
-          if (p.x > 1.04) p.x = -0.04;
-          const px = p.x * w + mx * p.depth;
-          const py = p.y * h + my * p.depth;
-          ctx.globalAlpha = p.a;
-          ctx.fillStyle = p.c;
-          ctx.beginPath();
-          ctx.arc(px, py, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
-
-    /* 3. Scroll reveal, count-up stat numbers, and animated savings bars */
+    /* 2. Scroll reveal, count-up stat numbers, and animated savings bars */
     function animateCount(el) {
       if (el.dataset.done) return;
       el.dataset.done = '1';
@@ -1281,108 +1373,175 @@
     }, { threshold: 0.14 });
     document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
 
-    /* 4. Interactive Real-Data 3D Rotating Forest Point Cloud Viewer */
-    (function initPointCloudDemo() {
-      const canvas = document.getElementById('pc-canvas');
-      const stage = document.getElementById('demo-stage');
-      const hudMode = document.getElementById('hud-mode');
-      const hudMetric = document.getElementById('hud-metric');
-      const hudBadge = document.getElementById('hud-badge');
+    /* 4. Synchronized Side-by-Side Real-Data 3D Comparison Viewer */
+    (function initDualPointCloudDemo() {
+      const cLeft = document.getElementById('pc-left');
+      const cRight = document.getElementById('pc-right');
+      const pLeft = document.getElementById('pane-left');
+      const pRight = document.getElementById('pane-right');
+      const hudLT = document.getElementById('hud-left-title');
+      const hudLM = document.getElementById('hud-left-metric');
+      const hudRT = document.getElementById('hud-right-title');
+      const hudRM = document.getElementById('hud-right-metric');
+      const hudGain = document.getElementById('hud-gain');
       const progFill = document.getElementById('demo-progress');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      if (!cLeft || !cRight) return;
 
-      const CYCLE_MODES = ['raw', 'fm', 'bon', 'ref'];
-      const MODE_LABELS = {
-        raw: '1. Unlabeled 3D LiDAR Input',
-        fm:  '2. ForestMamba (Auto)',
-        bon: '3. BONSAI (Auto)',
-        ref: '4. BONSAI (Refined, 1 click)',
-        gt:  'Ground Truth Trees'
+      const ctxL = cLeft.getContext('2d');
+      const ctxR = cRight.getContext('2d');
+
+      const BASE_NAMES = {
+        fm: 'ForestMamba (Auto)',
+        ff: 'ForestFormer3D (Auto)',
+        sat: 'SelectAnyTree (Prompt-only)'
       };
-      const CYCLE_MS = 4000;
+      // TP/FP/FN palette: 0=context grey, 1=TP vivid green, 2=FP bright red, 3=FN bright blue
+      const ERR_COL = ['rgba(148,163,155,0.22)', '#22c55e', '#ef4444', '#3b82f6'];
 
       let dataset = null;
+      let viewMode = 'zoom';       // 'zoom' | 'scene'
+      let curTree = 'lautx_tree';
+      let baseZoom = 'fm';
       let curScene = 'nibio';
-      let curMode = 'ref';
-      let prevMode = 'bon';
-      let scanT = 1.0;        // 0..1 vertical LiDAR scan sweep during mode transitions
-      let autoCycle = !reducedMotion;
+      let baseScene = 'fm';
+      let diffOnly = true;
+
+      let animRefine = !reducedMotion;
       let autoRotate = !reducedMotion;
-      let cycleElapsed = 0;
+      let phaseMs = 0;
+      const CYCLE_TOTAL = 6200;    // 0..2200 Auto, 2200..3100 Scan Sweep + Clicks, 3100..6200 Refined
 
-      let yaw = 0.65;
-      let pitch = 0.42;
-      let zoom = 1.0;
+      let yaw = 0.55;
+      let pitch = 0.22;
+      let zoom = 1.05;
       let dragging = false, lastX = 0, lastY = 0;
-      let cw = 0, ch = 0;
+      let lw = 0, lh = 0, rw = 0, rh = 0;
 
-      // Pre-allocated projection buffers for zero-GC 60fps rendering
-      const N_BUCKETS = 48;
-      let buckets = Array.from({ length: N_BUCKETS }, () => []);
+      const N_BUCKETS = 44;
+      const bL = Array.from({ length: N_BUCKETS }, () => []);
+      const bR = Array.from({ length: N_BUCKETS }, () => []);
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        cw = stage.clientWidth;
-        ch = stage.clientHeight;
-        canvas.width = Math.floor(cw * dpr);
-        canvas.height = Math.floor(ch * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        lw = pLeft.clientWidth; lh = pLeft.clientHeight;
+        rw = pRight.clientWidth; rh = pRight.clientHeight;
+        cLeft.width = Math.floor(lw * dpr); cLeft.height = Math.floor(lh * dpr);
+        cRight.width = Math.floor(rw * dpr); cRight.height = Math.floor(rh * dpr);
+        ctxL.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctxR.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resize();
       window.addEventListener('resize', resize);
 
-      function updateUI() {
+      function updateControlsUI() {
+        document.querySelectorAll('[data-view]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.view === viewMode);
+        });
+        document.getElementById('controls-zoom').style.display = viewMode === 'zoom' ? 'flex' : 'none';
+        document.getElementById('controls-scene').style.display = viewMode === 'scene' ? 'flex' : 'none';
+        document.getElementById('legend-zoom').style.display = viewMode === 'zoom' ? 'flex' : 'none';
+        document.getElementById('legend-scene').style.display = viewMode === 'scene' ? 'flex' : 'none';
+        document.getElementById('btn-animate').style.display = viewMode === 'zoom' ? 'inline-block' : 'none';
+
+        document.querySelectorAll('[data-tree]').forEach((b) => {
+          b.classList.toggle('active-accent', b.dataset.tree === curTree);
+        });
+        document.querySelectorAll('[data-base-zoom]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.baseZoom === baseZoom);
+        });
         document.querySelectorAll('[data-scene]').forEach((b) => {
           b.classList.toggle('active', b.dataset.scene === curScene);
         });
-        document.querySelectorAll('[data-mode]').forEach((b) => {
-          const isCur = b.dataset.mode === curMode;
-          b.classList.toggle('active', isCur && curMode !== 'ref' && curMode !== 'bon');
-          b.classList.toggle('active-accent', isCur && (curMode === 'ref' || curMode === 'bon'));
+        document.querySelectorAll('[data-base-scene]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.baseScene === baseScene);
         });
+      }
+
+      function updateHUD(refinedStage) {
         if (!dataset) return;
-        const sc = dataset.scenes[curScene];
-        hudMode.textContent = sc.label + ' \u00b7 ' + MODE_LABELS[curMode];
-        hudMetric.textContent = sc.metrics[curMode];
-        hudBadge.classList.toggle('is-bonsai', curMode === 'bon' || curMode === 'ref');
+        if (viewMode === 'zoom') {
+          const z = dataset.zoomed[curTree];
+          const baseIou = z.ious[baseZoom];
+          const bonIou = refinedStage ? z.ious.br : z.ious.b0;
+          const k = z.k_clicks;
+          hudLT.textContent = baseZoom === 'sat'
+            ? `SelectAnyTree (${k} click${k > 1 ? 's' : ''})`
+            : BASE_NAMES[baseZoom];
+          hudLM.textContent = `IoU = ${baseIou.toFixed(2)}`;
+          hudRT.textContent = refinedStage
+            ? `BONSAI Refined (${k} click${k > 1 ? 's' : ''})`
+            : 'BONSAI (Auto, 0 clicks)';
+          hudRM.textContent = `IoU = ${bonIou.toFixed(2)}`;
+          const diff = z.ious.br - baseIou;
+          hudGain.textContent = (diff >= 0 ? '+' : '') + (diff * 100).toFixed(0) + ' IoU pts';
+        } else {
+          const sc = dataset.scenes[curScene];
+          hudLT.textContent = BASE_NAMES[baseScene];
+          hudLM.textContent = sc.metrics[baseScene];
+          hudRT.textContent = 'BONSAI (Refined, 1 click)';
+          hudRM.textContent = sc.metrics.ref;
+          const bf1 = parseFloat(sc.metrics[baseScene].match(/F1 = ([0-9.]+)/)[1]);
+          const rf1 = parseFloat(sc.metrics.ref.match(/F1 = ([0-9.]+)/)[1]);
+          const df1 = rf1 - bf1;
+          hudGain.textContent = (df1 >= 0 ? '+' : '') + df1.toFixed(1) + '% F1';
+        }
       }
 
-      function setMode(mode, withSweep = true) {
-        if (mode === curMode) return;
-        prevMode = curMode;
-        curMode = mode;
-        scanT = withSweep ? 0.0 : 1.0;
-        cycleElapsed = 0;
-        updateUI();
-      }
-
+      document.querySelectorAll('[data-view]').forEach((b) => {
+        b.addEventListener('click', () => {
+          viewMode = b.dataset.view;
+          pitch = viewMode === 'zoom' ? 0.22 : 0.42;
+          zoom = viewMode === 'zoom' ? 1.08 : 1.02;
+          phaseMs = 0;
+          updateControlsUI();
+          updateHUD(!animRefine);
+        });
+      });
+      document.querySelectorAll('[data-tree]').forEach((b) => {
+        b.addEventListener('click', () => {
+          curTree = b.dataset.tree;
+          phaseMs = 0;
+          updateControlsUI();
+          updateHUD(!animRefine);
+        });
+      });
+      document.querySelectorAll('[data-base-zoom]').forEach((b) => {
+        b.addEventListener('click', () => {
+          baseZoom = b.dataset.baseZoom;
+          updateControlsUI();
+          updateHUD(!animRefine || phaseMs >= 2600);
+        });
+      });
       document.querySelectorAll('[data-scene]').forEach((b) => {
         b.addEventListener('click', () => {
           curScene = b.dataset.scene;
-          scanT = 0.0;
-          prevMode = 'raw';
-          cycleElapsed = 0;
-          updateUI();
+          updateControlsUI();
+          updateHUD(true);
         });
       });
-      document.querySelectorAll('[data-mode]').forEach((b) => {
+      document.querySelectorAll('[data-base-scene]').forEach((b) => {
         b.addEventListener('click', () => {
-          autoCycle = false;
-          document.getElementById('btn-autocycle').classList.remove('active');
-          document.getElementById('btn-autocycle').textContent = 'Auto-Cycle: OFF';
-          progFill.style.width = '0%';
-          setMode(b.dataset.mode, true);
+          baseScene = b.dataset.baseScene;
+          updateControlsUI();
+          updateHUD(true);
         });
       });
 
-      const btnCycle = document.getElementById('btn-autocycle');
-      btnCycle.addEventListener('click', () => {
-        autoCycle = !autoCycle;
-        btnCycle.classList.toggle('active', autoCycle);
-        btnCycle.textContent = autoCycle ? 'Auto-Cycle: ON' : 'Auto-Cycle: OFF';
-        cycleElapsed = 0;
-        if (!autoCycle) progFill.style.width = '0%';
+      const btnDiff = document.getElementById('btn-diffonly');
+      btnDiff.addEventListener('click', () => {
+        diffOnly = !diffOnly;
+        btnDiff.classList.toggle('active-accent', diffOnly);
+        btnDiff.textContent = diffOnly ? 'Highlight Fixed Trees: ON' : 'Highlight Fixed Trees: OFF';
+      });
+
+      const btnAnim = document.getElementById('btn-animate');
+      btnAnim.addEventListener('click', () => {
+        animRefine = !animRefine;
+        btnAnim.classList.toggle('active', animRefine);
+        btnAnim.textContent = animRefine ? 'Refine Animation: ON' : 'Refine Animation: OFF';
+        phaseMs = animRefine ? 0 : 4000;
+        if (!animRefine) progFill.style.width = '100%';
+        updateHUD(!animRefine);
       });
 
       const btnSpin = document.getElementById('btn-autorotate');
@@ -1392,149 +1551,243 @@
         btnSpin.textContent = autoRotate ? 'Spin: ON' : 'Spin: OFF';
       });
 
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        zoom = Math.min(2.2, zoom * 1.16);
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        zoom = Math.max(0.65, zoom * 0.86);
+      });
       document.getElementById('btn-reset').addEventListener('click', () => {
-        yaw = 0.65; pitch = 0.42; zoom = 1.0;
+        yaw = 0.55;
+        pitch = viewMode === 'zoom' ? 0.22 : 0.42;
+        zoom = viewMode === 'zoom' ? 1.08 : 1.02;
       });
 
-      /* Pointer orbit + wheel zoom */
-      stage.addEventListener('pointerdown', (e) => {
-        dragging = true; lastX = e.clientX; lastY = e.clientY;
-        stage.setPointerCapture(e.pointerId);
+      /* Locked synchronized pointer orbit + wheel zoom (mobile touch-friendly: horizontal drag spins, vertical swipe scrolls page) */
+      [pLeft, pRight].forEach((pane) => {
+        pane.addEventListener('pointerdown', (e) => {
+          dragging = true; lastX = e.clientX; lastY = e.clientY;
+          if (e.pointerType === 'mouse') pane.setPointerCapture(e.pointerId);
+        });
+        pane.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          yaw += dx * 0.0085;
+          if (e.pointerType !== 'touch') {
+            pitch = Math.max(0.04, Math.min(1.22, pitch + dy * 0.006));
+          }
+          lastX = e.clientX; lastY = e.clientY;
+        });
+        pane.addEventListener('pointerup', () => { dragging = false; });
+        pane.addEventListener('pointercancel', () => { dragging = false; });
+        pane.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          zoom = Math.max(0.65, Math.min(2.2, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+        }, { passive: false });
       });
-      stage.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        yaw += (e.clientX - lastX) * 0.008;
-        pitch = Math.max(0.05, Math.min(1.25, pitch + (e.clientY - lastY) * 0.006));
-        lastX = e.clientX; lastY = e.clientY;
-      });
-      stage.addEventListener('pointerup', () => { dragging = false; });
-      stage.addEventListener('pointercancel', () => { dragging = false; });
-      stage.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        zoom = Math.max(0.65, Math.min(2.1, zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
-      }, { passive: false });
 
-      function getRawShade(zn) {
-        const g = Math.floor(110 + zn * 115);
-        const r = Math.floor(95 + zn * 90);
-        const b = Math.floor(110 + zn * 95);
-        return `rgb(${r},${g},${b})`;
+      function drawClicks(ctx, clks, ca, sa, ce, se, scale, cx, cy, ts) {
+        if (!clks || !clks.length) return;
+        const pulse = (ts * 0.0024) % 1;
+        for (let k = 0; k < clks.length; k++) {
+          const c = clks[k];
+          const x = c[0] * 0.001, y = c[1] * 0.001, z = c[2] * 0.001, lab = c[3];
+          const x1 = x * ca - y * sa;
+          const y1 = x * sa + y * ca;
+          const u = cx + x1 * scale;
+          const v = cy - (z * ce + y1 * se) * scale;
+          const pPhase = (pulse + k * 0.35) % 1;
+          ctx.save();
+          ctx.strokeStyle = lab === 1
+            ? `rgba(255, 230, 0, ${(1 - pPhase) * 0.92})`
+            : `rgba(249, 115, 22, ${(1 - pPhase) * 0.92})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(u, v, 5 + pPhase * 22, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = lab === 1 ? '#ffe600' : '#f97316';
+          ctx.strokeStyle = '#0b120e';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(u, v, 5.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#0b120e';
+          ctx.font = 'bold 9px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lab === 1 ? '+' : 'x', u, v + 0.5);
+          ctx.restore();
+        }
       }
 
       let lastTs = performance.now();
+      let lastRefinedHud = null;
+
       function render(ts) {
         const dt = Math.min(64, ts - lastTs);
         lastTs = ts;
 
         if (dataset) {
-          if (autoRotate && !dragging) yaw += dt * 0.00038;
-          if (scanT < 1.0) scanT = Math.min(1.0, scanT + dt / 850);
-          if (autoCycle) {
-            cycleElapsed += dt;
-            progFill.style.width = Math.min(100, (cycleElapsed / CYCLE_MS) * 100) + '%';
-            if (cycleElapsed >= CYCLE_MS) {
-              const idx = (CYCLE_MODES.indexOf(curMode) + 1) % CYCLE_MODES.length;
-              setMode(CYCLE_MODES[idx], true);
-            }
-          }
-
-          const sc = dataset.scenes[curScene];
-          const xyz = sc.xyz;
-          const n = xyz.length / 3;
-          const pal = dataset.palette;
-          const arrCur = curMode === 'raw' ? null : sc[curMode];
-          const arrPrev = prevMode === 'raw' ? null : sc[prevMode];
-
+          if (autoRotate && !dragging) yaw += dt * 0.00042;
           const ca = Math.cos(yaw), sa = Math.sin(yaw);
           const ce = Math.cos(pitch), se = Math.sin(pitch);
-          const scale = Math.min(cw, ch) * 0.43 * zoom;
-          const cx = cw * 0.5;
-          const cy = ch * 0.53;
-          const scanZ = -1.05 + scanT * 2.1;
 
-          for (let b = 0; b < N_BUCKETS; b++) buckets[b].length = 0;
+          for (let b = 0; b < N_BUCKETS; b++) { bL[b].length = 0; bR[b].length = 0; }
 
-          for (let i = 0; i < n; i++) {
-            const x = xyz[i * 3] * 0.001;
-            const y = xyz[i * 3 + 1] * 0.001;
-            const z = xyz[i * 3 + 2] * 0.001;
-
-            const x1 = x * ca - y * sa;
-            const y1 = x * sa + y * ca;
-            const u = cx + x1 * scale;
-            const v = cy - (z * ce + y1 * se) * scale;
-            const depth = y1 * ce - z * se; // larger = farther
-
-            let bi = Math.floor(((1.6 - depth) / 3.2) * (N_BUCKETS - 1));
-            if (bi < 0) bi = 0;
-            else if (bi >= N_BUCKETS) bi = N_BUCKETS - 1;
-
-            const useNew = z <= scanZ;
-            const pidx = useNew
-              ? (arrCur ? arrCur[i] : -1)
-              : (arrPrev ? arrPrev[i] : -1);
-
-            const nearWave = scanT < 1.0 && Math.abs(z - scanZ) < 0.045;
-            buckets[bi].push(u, v, pidx, z, nearWave ? 1 : 0);
-          }
-
-          ctx.clearRect(0, 0, cw, ch);
-
-          // Subtle ground grid ring
-          ctx.save();
-          ctx.strokeStyle = 'rgba(116, 198, 157, 0.14)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy + 0.52 * ce * scale, scale * 0.92, scale * 0.92 * se, 0, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
-
-          const ptSz = Math.max(1.8, Math.min(3.1, 2.25 * zoom));
-          for (let b = 0; b < N_BUCKETS; b++) {
-            const arr = buckets[b];
-            for (let j = 0; j < arr.length; j += 5) {
-              const u = arr[j], v = arr[j + 1], pidx = arr[j + 2], z = arr[j + 3], wave = arr[j + 4];
-              if (wave) {
-                ctx.fillStyle = '#fef08a';
-                ctx.fillRect(u - 1.5, v - 1.5, ptSz + 1.4, ptSz + 1.4);
-              } else if (pidx < 0) {
-                ctx.fillStyle = getRawShade((z + 1) * 0.5);
-                ctx.fillRect(u, v, ptSz, ptSz);
-              } else {
-                ctx.fillStyle = pal[pidx];
-                ctx.fillRect(u, v, pidx === 0 ? ptSz * 0.72 : ptSz, pidx === 0 ? ptSz * 0.72 : ptSz);
-              }
+          if (viewMode === 'zoom') {
+            if (animRefine) {
+              phaseMs = (phaseMs + dt) % CYCLE_TOTAL;
+              progFill.style.width = ((phaseMs / CYCLE_TOTAL) * 100).toFixed(1) + '%';
             }
-          }
+            const scanT = !animRefine ? 1.0
+              : (phaseMs < 2000 ? 0.0 : (phaseMs < 2900 ? (phaseMs - 2000) / 900 : 1.0));
+            const isRefined = scanT > 0.5;
+            if (isRefined !== lastRefinedHud) {
+              lastRefinedHud = isRefined;
+              updateHUD(isRefined);
+            }
 
-          // Animated glowing positive click markers in Refined mode
-          if (curMode === 'ref' && sc.clicks && scanT > 0.65) {
-            const pulse = (ts * 0.0022) % 1;
-            for (let k = 0; k < sc.clicks.length; k++) {
-              const c = sc.clicks[k];
-              const x = c[0] * 0.001, y = c[1] * 0.001, z = c[2] * 0.001;
+            const zObj = dataset.zoomed[curTree];
+            const xyz = zObj.xyz;
+            const n = xyz.length / 3;
+            const arrL = zObj[baseZoom];
+            const arrB0 = zObj.b0;
+            const arrBR = zObj.br;
+            const scanZ = -1.05 + scanT * 2.1;
+
+            const scaleL = Math.min(lw, lh) * 0.44 * zoom;
+            const scaleR = Math.min(rw, rh) * 0.44 * zoom;
+            const cxL = lw * 0.5, cyL = lh * 0.52;
+            const cxR = rw * 0.5, cyR = rh * 0.52;
+
+            for (let i = 0; i < n; i++) {
+              const x = xyz[i * 3] * 0.001;
+              const y = xyz[i * 3 + 1] * 0.001;
+              const z = xyz[i * 3 + 2] * 0.001;
               const x1 = x * ca - y * sa;
               const y1 = x * sa + y * ca;
-              const u = cx + x1 * scale;
-              const v = cy - (z * ce + y1 * se) * scale;
+              const depth = y1 * ce - z * se;
+              let bi = Math.floor(((1.6 - depth) / 3.2) * (N_BUCKETS - 1));
+              if (bi < 0) bi = 0; else if (bi >= N_BUCKETS) bi = N_BUCKETS - 1;
 
-              const pPhase = (pulse + k * 0.33) % 1;
-              ctx.save();
-              ctx.strokeStyle = `rgba(254, 240, 138, ${(1 - pPhase) * 0.85})`;
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.arc(u, v, 5 + pPhase * 22, 0, Math.PI * 2);
-              ctx.stroke();
+              const uL = cxL + x1 * scaleL, vL = cyL - (z * ce + y1 * se) * scaleL;
+              const uR = cxR + x1 * scaleR, vR = cyR - (z * ce + y1 * se) * scaleR;
 
-              // Golden click star core
-              ctx.fillStyle = '#ffe600';
-              ctx.strokeStyle = '#111827';
-              ctx.lineWidth = 1.4;
-              ctx.beginPath();
-              ctx.arc(u, v, 4.6, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.stroke();
-              ctx.restore();
+              bL[bi].push(uL, vL, arrL[i], 0);
+              const codeR = z <= scanZ ? arrBR[i] : arrB0[i];
+              const wave = scanT > 0 && scanT < 1 && Math.abs(z - scanZ) < 0.055 ? 1 : 0;
+              bR[bi].push(uR, vR, codeR, wave);
+            }
+
+            ctxL.clearRect(0, 0, lw, lh);
+            ctxR.clearRect(0, 0, rw, rh);
+            const ptFg = Math.max(2.2, Math.min(3.8, 2.75 * zoom));
+            const ptBg = Math.max(1.2, Math.min(2.0, 1.55 * zoom));
+
+            for (let b = 0; b < N_BUCKETS; b++) {
+              const aL = bL[b];
+              for (let j = 0; j < aL.length; j += 4) {
+                const c = aL[j + 2];
+                const s = c === 0 ? ptBg : ptFg;
+                ctxL.fillStyle = ERR_COL[c];
+                ctxL.fillRect(aL[j], aL[j + 1], s, s);
+              }
+              const aR = bR[b];
+              for (let j = 0; j < aR.length; j += 4) {
+                const c = aR[j + 2], w = aR[j + 3];
+                if (w) {
+                  ctxR.fillStyle = '#fef08a';
+                  ctxR.fillRect(aR[j] - 1, aR[j + 1] - 1, ptFg + 1.4, ptFg + 1.4);
+                } else {
+                  const s = c === 0 ? ptBg : ptFg;
+                  ctxR.fillStyle = ERR_COL[c];
+                  ctxR.fillRect(aR[j], aR[j + 1], s, s);
+                }
+              }
+            }
+
+            if (baseZoom === 'sat') {
+              drawClicks(ctxL, zObj.clicks_sat, ca, sa, ce, se, scaleL, cxL, cyL, ts);
+            }
+            if (scanT > 0.15) {
+              drawClicks(ctxR, zObj.clicks_bon, ca, sa, ce, se, scaleR, cxR, cyR, ts);
+            }
+          } else {
+            /* Full-Plot Synchronized Side-by-Side */
+            progFill.style.width = '0%';
+            const sc = dataset.scenes[curScene];
+            const xyz = sc.xyz;
+            const n = xyz.length / 3;
+            const pal = dataset.palette;
+            const arrL = sc[baseScene];
+            const arrR = sc.ref;
+            const fixArr = baseScene === 'fm' ? sc.fixed_fm : sc.fixed_ff;
+
+            const scaleL = Math.min(lw, lh) * 0.43 * zoom;
+            const scaleR = Math.min(rw, rh) * 0.43 * zoom;
+            const cxL = lw * 0.5, cyL = lh * 0.53;
+            const cxR = rw * 0.5, cyR = rh * 0.53;
+
+            for (let i = 0; i < n; i++) {
+              const x = xyz[i * 3] * 0.001;
+              const y = xyz[i * 3 + 1] * 0.001;
+              const z = xyz[i * 3 + 2] * 0.001;
+              const x1 = x * ca - y * sa;
+              const y1 = x * sa + y * ca;
+              const depth = y1 * ce - z * se;
+              let bi = Math.floor(((1.6 - depth) / 3.2) * (N_BUCKETS - 1));
+              if (bi < 0) bi = 0; else if (bi >= N_BUCKETS) bi = N_BUCKETS - 1;
+
+              const uL = cxL + x1 * scaleL, vL = cyL - (z * ce + y1 * se) * scaleL;
+              const uR = cxR + x1 * scaleR, vR = cyR - (z * ce + y1 * se) * scaleR;
+
+              bL[bi].push(uL, vL, arrL[i], fixArr[i]);
+              bR[bi].push(uR, vR, arrR[i], fixArr[i]);
+            }
+
+            ctxL.clearRect(0, 0, lw, lh);
+            ctxR.clearRect(0, 0, rw, rh);
+            const ptSz = Math.max(1.8, Math.min(3.2, 2.25 * zoom));
+
+            for (let b = 0; b < N_BUCKETS; b++) {
+              const aL = bL[b];
+              for (let j = 0; j < aL.length; j += 4) {
+                const pidx = aL[j + 2], fx = aL[j + 3];
+                if (diffOnly) {
+                  if (fx === 2) {
+                    ctxL.fillStyle = '#ef4444';
+                    ctxL.fillRect(aL[j], aL[j + 1], ptSz + 0.55, ptSz + 0.55);
+                  } else {
+                    ctxL.fillStyle = fx === 0 ? 'rgba(120,135,128,0.12)' : 'rgba(138,158,148,0.22)';
+                    ctxL.fillRect(aL[j], aL[j + 1], ptSz * 0.72, ptSz * 0.72);
+                  }
+                } else {
+                  ctxL.fillStyle = pal[pidx];
+                  const s = pidx === 0 ? ptSz * 0.7 : ptSz;
+                  ctxL.fillRect(aL[j], aL[j + 1], s, s);
+                }
+              }
+              const aR = bR[b];
+              for (let j = 0; j < aR.length; j += 4) {
+                const pidx = aR[j + 2], fx = aR[j + 3];
+                if (diffOnly) {
+                  if (fx === 2) {
+                    ctxR.fillStyle = '#22c55e';
+                    ctxR.fillRect(aR[j], aR[j + 1], ptSz + 0.55, ptSz + 0.55);
+                  } else {
+                    ctxR.fillStyle = fx === 0 ? 'rgba(120,135,128,0.12)' : 'rgba(138,158,148,0.22)';
+                    ctxR.fillRect(aR[j], aR[j + 1], ptSz * 0.72, ptSz * 0.72);
+                  }
+                } else {
+                  ctxR.fillStyle = pal[pidx];
+                  const s = pidx === 0 ? ptSz * 0.7 : ptSz;
+                  ctxR.fillRect(aR[j], aR[j + 1], s, s);
+                }
+              }
             }
           }
         }
@@ -1545,16 +1798,13 @@
         .then((r) => r.json())
         .then((d) => {
           dataset = d;
-          prevMode = 'raw';
-          curMode = 'ref';
-          scanT = 0.0;
-          cycleElapsed = 0;
-          updateUI();
+          updateControlsUI();
+          updateHUD(!animRefine);
           requestAnimationFrame(render);
         })
         .catch(() => {
-          hudMode.textContent = '3D demo assets unavailable offline';
-          hudMetric.textContent = 'Open via GitHub Pages or a local HTTP server';
+          hudLT.textContent = '3D demo assets unavailable offline';
+          hudLM.textContent = 'Open via GitHub Pages or a local HTTP server';
         });
     })();
 
