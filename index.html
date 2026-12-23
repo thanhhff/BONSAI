@@ -4,7 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BONSAI: Unified Automatic and Promptable Tree Instance Segmentation of 3D Forest Point Clouds with State Space Models</title>
-  <meta name="description" content="BONSAI (Bidirectional Ordered Neural State-space model for Automatic and Interactive tree segmentation): unified automatic and promptable 3D forest LiDAR instance segmentation." />
+  <meta name="description" content="BONSAI (Bidirectional Ordered Neural State-space model for Automatic and Interactive tree segmentation): one 19.4M sparse Mamba model reaching 85.9% automatic F1 (90.1% zero-shot on LAUTx) and 18.3 ms/click refinement, cutting annotation clicks by up to 67.2%." />
+  <meta name="author" content="Trung Thanh Nguyen, Tuan-Anh Vu, Phi Le Nguyen, Yasutomo Kawanishi, Takahiro Komamizu, Ichiro Ide, Julian Frey, Teja Kattenborn" />
+  <link rel="canonical" href="https://thanhhff.github.io/BONSAI/" />
+
+  <!-- Open Graph / Social Share Metadata (LinkedIn, Facebook, Slack, Discord, WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BONSAI" />
+  <meta property="og:url" content="https://thanhhff.github.io/BONSAI/" />
+  <meta property="og:title" content="BONSAI: Unified Automatic &amp; Promptable 3D Forest Tree Segmentation" />
+  <meta property="og:description" content="One 19.4M sparse state-space model that segments all trees automatically (85.9% F1 in-distribution, 90.1% zero-shot on LAUTx) and refines any tree in 18.3 ms/click, cutting annotation clicks by up to 67.2%." />
+  <meta property="og:image" content="https://thanhhff.github.io/BONSAI/assets/social_card.png" />
+  <meta property="og:image:secure_url" content="https://thanhhff.github.io/BONSAI/assets/social_card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BONSAI: Unified Automatic and Promptable 3D Forest Point Cloud Tree Segmentation overview" />
+
+  <!-- Twitter / X Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://thanhhff.github.io/BONSAI/" />
+  <meta name="twitter:title" content="BONSAI: Unified Automatic &amp; Promptable 3D Forest Tree Segmentation" />
+  <meta name="twitter:description" content="One 19.4M sparse state-space model for automatic and click-refined 3D forest LiDAR tree segmentation (85.9% / 90.1% Auto F1, 18.3 ms/click, up to 67.2% fewer clicks)." />
+  <meta name="twitter:image" content="https://thanhhff.github.io/BONSAI/assets/social_card.png" />
+  <meta name="twitter:image:alt" content="BONSAI 3D forest tree segmentation workflow and key metrics" />
+
+  <!-- Crisp inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4d3e'/%3E%3Cpolygon points='32,9 14,35 23,35 12,50 52,50 41,35 50,35' fill='%236ee7b7'/%3E%3Crect x='28' y='49' width='8' height='8' rx='2' fill='%23d97706'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
