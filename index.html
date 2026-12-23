@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BONSAI: Unified Automatic and Promptable Tree Instance Segmentation of 3D Forest Point Clouds with State Space Models</title>
-  <meta name="description" content="BONSAI (Bidirectional Ordered Neural State-space architecture for Automatic and Interactive tree segmentation): unified automatic and promptable 3D forest LiDAR instance segmentation." />
+  <meta name="description" content="BONSAI (Bidirectional Ordered Neural State-space model for Automatic and Interactive tree segmentation): unified automatic and promptable 3D forest LiDAR instance segmentation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -569,7 +569,7 @@
       <div class="venue-pill">Under Review &middot; Extension of ForestMamba (BMVC 2026 Sustainability Award)</div>
       <h1>Unified Automatic and Promptable Tree Instance Segmentation of 3D Forest Point Clouds with State Space Models</h1>
       <p class="acronym-line">
-        <strong>B</strong>idirectional <strong>O</strong>rdered <strong>N</strong>eural <strong>S</strong>tate-space architecture for
+        <strong>B</strong>idirectional <strong>O</strong>rdered <strong>N</strong>eural <strong>S</strong>tate-space model for
         <strong>A</strong>utomatic and <strong>I</strong>nteractive tree segmentation
       </p>
 
@@ -642,7 +642,7 @@
       <p class="abstract-text">
         Instance segmentation of individual trees in close-range terrestrial, mobile, and drone LiDAR point clouds is emerging as a transformative approach for converting 3D forest structure into actionable information for forest monitoring and biodiversity assessment.
         As open community infrastructures such as 3Dtrees.earth aggregate thousands of forest scans globally, annotating individual trees at scale remains a fundamental bottleneck: existing fully automatic segmentation methods merge, fragment, or miss dense-canopy trees without interactive correction, whereas prompt-based interactive methods require clicking every tree.
-        To bridge these paradigms, we propose <strong>BONSAI</strong> (<strong>B</strong>idirectional <strong>O</strong>rdered <strong>N</strong>eural <strong>S</strong>tate-space architecture for <strong>A</strong>utomatic and <strong>I</strong>nteractive tree segmentation), a unified model segmenting all trees automatically and refining erroneous instances with a few clicks.
+        To bridge these paradigms, we propose <strong>BONSAI</strong> (<strong>B</strong>idirectional <strong>O</strong>rdered <strong>N</strong>eural <strong>S</strong>tate-space model for <strong>A</strong>utomatic and <strong>I</strong>nteractive tree segmentation), a unified framework segmenting all trees automatically and refining erroneous instances with a few clicks.
         Within one 19.4&nbsp;M-parameter architecture, BONSAI couples: (1) a shared structure-aware sparse Mamba encoder and state-space query decoder that embed the scene <em>once</em> and decode both automatic seeds and click-derived prompt queries in linear time; (2) auto-conditioned mask refinement, where a selection anchor and low-rank mask feedback condition each round on the model's own automatic mask; and (3) balanced joint training from scratch that prevents automatic gradients from overwhelming the shared representation.
         Across seven forest regions of FOR-instanceV2 and cross-dataset LAUTx, BONSAI reaches 85.9% automatic F<sub>1</sub> and 90.1% zero-shot F<sub>1</sub>, while 49.9% and 60.6% of trees achieve 0.9 IoU with zero clicks, cutting total clicks by up to 26.0% and 55.1%.
         These results establish a scalable human-in-the-loop framework for labeling large-scale 3D forest point clouds for segmentation and downstream ecological applications.

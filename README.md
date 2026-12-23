@@ -4,7 +4,7 @@
 
 ### Unified Automatic and Promptable Tree Instance Segmentation of 3D Forest Point Clouds with State Space Models
 
-**B**idirectional **O**rdered **N**eural **S**tate-space architecture for **A**utomatic and **I**nteractive tree segmentation
+**B**idirectional **O**rdered **N**eural **S**tate-space model for **A**utomatic and **I**nteractive tree segmentation
 
 [![Project Page](https://img.shields.io/badge/Project-Webpage-1b4d3e.svg)](https://thanhhff.github.io/BONSAI/)
 [![Status](https://img.shields.io/badge/Paper-Under%20Review-blue.svg)]()
