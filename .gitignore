@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+*.egg-info/
+.pytest_cache/
+
+# Data, checkpoints, and logs
+data/
+work_dirs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.ply
+*.las
+*.laz
+*.pkl
+*.npz
+wandb/
+logs/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
