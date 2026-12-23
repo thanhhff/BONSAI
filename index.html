@@ -404,6 +404,17 @@
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
     }
 
+    .demo-takeaway {
+      padding: 0.62rem 1.25rem;
+      background: #14261d;
+      border-bottom: 1px solid #22362c;
+      font-size: 0.85rem;
+      color: #d4ebe0;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .demo-takeaway strong { color: #fcd34d; }
     .demo-dual-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -824,7 +835,18 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
       .cards-3, .roadmap, .savings-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .demo-dual-grid { grid-template-columns: 1fr; }
+      .demo-takeaway {
+      padding: 0.62rem 1.25rem;
+      background: #14261d;
+      border-bottom: 1px solid #22362c;
+      font-size: 0.85rem;
+      color: #d4ebe0;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .demo-takeaway strong { color: #fcd34d; }
+    .demo-dual-grid { grid-template-columns: 1fr; }
       .demo-pane { height: 270px; }
       .demo-pane:first-child { border-right: none; border-bottom: 1px solid #22362c; }
       .vs-pill { display: none; }
@@ -963,7 +985,7 @@
             <button class="view-mode-btn" data-view="scene" type="button">Full-Plot Side-by-Side (ULS / TLS / MLS)</button>
           </div>
           <div class="demo-controls-group">
-            <button class="pill-btn active" id="btn-animate" type="button">Refine Animation: ON</button>
+            <button class="pill-btn active" id="btn-animate" type="button">Scan Sweep: ON</button>
             <button class="pill-btn active" id="btn-autorotate" type="button">Spin: ON</button>
             <button class="pill-btn" id="btn-zoom-out" type="button" aria-label="Zoom out">&minus;</button>
             <button class="pill-btn" id="btn-zoom-in" type="button" aria-label="Zoom in">+</button>
@@ -974,10 +996,10 @@
         <!-- Controls for Zoomed Per-Tree View -->
         <div class="demo-header" id="controls-zoom">
           <div class="demo-controls-group">
-            <span class="demo-label">Case</span>
-            <button class="pill-btn active-accent" data-tree="lautx_tree" type="button">LAUTx (MLS): Recover Missed Tree</button>
-            <button class="pill-btn" data-tree="bluecat_tree" type="button">BlueCat (TLS): Recover Understory</button>
-            <button class="pill-btn" data-tree="nibio_tree" type="button">NIBIO (ULS): Remove Stem Merge</button>
+            <span class="demo-label">Showcase</span>
+            <button class="pill-btn active-accent" data-tree="nibio_merge" type="button">1. Split Merged Conifers (+56 IoU)</button>
+            <button class="pill-btn" data-tree="lautx_miss" type="button">2. Zero-Shot 30 m MLS Tree (+93 IoU)</button>
+            <button class="pill-btn" data-tree="nibio_miss" type="button">3. Detect Missed 24 m Crown (+99 IoU)</button>
           </div>
           <div class="demo-controls-group">
             <span class="demo-label">Left Baseline</span>
@@ -1001,6 +1023,10 @@
             <button class="pill-btn" data-base-scene="ff" type="button">ForestFormer3D</button>
             <button class="pill-btn active-accent" id="btn-diffonly" type="button">Highlight Fixed Trees: ON</button>
           </div>
+        </div>
+
+        <div class="demo-takeaway" id="demo-takeaway">
+          <strong>Key difference:</strong> <span id="demo-takeaway-text">ForestMamba fuses the adjacent 25 m conifer (red); BONSAI isolates the single tree cleanly (IoU 0.97).</span>
         </div>
 
         <!-- Synchronized Dual 3D Viewports -->
@@ -1395,12 +1421,13 @@
         ff: 'ForestFormer3D (Auto)',
         sat: 'SelectAnyTree (Prompt-only)'
       };
-      // TP/FP/FN palette: 0=context grey, 1=TP vivid green, 2=FP bright red, 3=FN bright blue
-      const ERR_COL = ['rgba(148,163,155,0.22)', '#22c55e', '#ef4444', '#3b82f6'];
+      // High-contrast TP/FP/FN palette: 0=delicate ghost context, 1=TP vivid green, 2=FP bright red, 3=FN bright blue
+      const ERR_COL = ['rgba(148,163,155,0.11)', '#22c55e', '#ef4444', '#3b82f6'];
+      const takeawayText = document.getElementById('demo-takeaway-text');
 
       let dataset = null;
       let viewMode = 'zoom';       // 'zoom' | 'scene'
-      let curTree = 'lautx_tree';
+      let curTree = 'nibio_merge';
       let baseZoom = 'fm';
       let curScene = 'nibio';
       let baseScene = 'fm';
@@ -1409,11 +1436,11 @@
       let animRefine = !reducedMotion;
       let autoRotate = !reducedMotion;
       let phaseMs = 0;
-      const CYCLE_TOTAL = 6200;    // 0..2200 Auto, 2200..3100 Scan Sweep + Clicks, 3100..6200 Refined
+      const CYCLE_TOTAL = 5400;    // 0..900 raw scan, 900..2100 glowing slab-scan sweep into BONSAI green, 2100..5400 hold BONSAI perfection
 
-      let yaw = 0.55;
-      let pitch = 0.22;
-      let zoom = 1.05;
+      let yaw = 0.45;
+      let pitch = 0.16;
+      let zoom = 1.08;
       let dragging = false, lastX = 0, lastY = 0;
       let lw = 0, lh = 0, rw = 0, rh = 0;
 
@@ -1462,18 +1489,20 @@
         if (viewMode === 'zoom') {
           const z = dataset.zoomed[curTree];
           const baseIou = z.ious[baseZoom];
-          const bonIou = refinedStage ? z.ious.br : z.ious.b0;
           const k = z.k_clicks;
           hudLT.textContent = baseZoom === 'sat'
             ? `SelectAnyTree (${k} click${k > 1 ? 's' : ''})`
             : BASE_NAMES[baseZoom];
           hudLM.textContent = `IoU = ${baseIou.toFixed(2)}`;
           hudRT.textContent = refinedStage
-            ? `BONSAI Refined (${k} click${k > 1 ? 's' : ''})`
-            : 'BONSAI (Auto, 0 clicks)';
-          hudRM.textContent = `IoU = ${bonIou.toFixed(2)}`;
+            ? 'BONSAI (Proposed)'
+            : 'Before -> BONSAI Scan...';
+          hudRM.textContent = refinedStage
+            ? `IoU = ${z.ious.br.toFixed(2)} (Auto ${z.ious.b0.toFixed(2)})`
+            : `Baseline IoU = ${baseIou.toFixed(2)} -> ${z.ious.br.toFixed(2)}`;
           const diff = z.ious.br - baseIou;
           hudGain.textContent = (diff >= 0 ? '+' : '') + (diff * 100).toFixed(0) + ' IoU pts';
+          takeawayText.textContent = z.summary;
         } else {
           const sc = dataset.scenes[curScene];
           hudLT.textContent = BASE_NAMES[baseScene];
@@ -1484,6 +1513,9 @@
           const rf1 = parseFloat(sc.metrics.ref.match(/F1 = ([0-9.]+)/)[1]);
           const df1 = rf1 - bf1;
           hudGain.textContent = (df1 >= 0 ? '+' : '') + df1.toFixed(1) + '% F1';
+          takeawayText.textContent = diffOnly
+            ? 'Trees highlighted in RED were missed or merged by the baseline and recovered cleanly in GREEN by BONSAI.'
+            : 'Full matched instance colors across all trees in the plot (drag to inspect crown separation in 3D).';
         }
       }
 
@@ -1500,7 +1532,11 @@
       document.querySelectorAll('[data-tree]').forEach((b) => {
         b.addEventListener('click', () => {
           curTree = b.dataset.tree;
+          if (dataset && dataset.zoomed[curTree] && dataset.zoomed[curTree].default_base) {
+            baseZoom = dataset.zoomed[curTree].default_base;
+          }
           phaseMs = 0;
+          lastRefinedHud = null;
           updateControlsUI();
           updateHUD(!animRefine);
         });
@@ -1532,13 +1568,14 @@
         diffOnly = !diffOnly;
         btnDiff.classList.toggle('active-accent', diffOnly);
         btnDiff.textContent = diffOnly ? 'Highlight Fixed Trees: ON' : 'Highlight Fixed Trees: OFF';
+        updateHUD(true);
       });
 
       const btnAnim = document.getElementById('btn-animate');
       btnAnim.addEventListener('click', () => {
         animRefine = !animRefine;
         btnAnim.classList.toggle('active', animRefine);
-        btnAnim.textContent = animRefine ? 'Refine Animation: ON' : 'Refine Animation: OFF';
+        btnAnim.textContent = animRefine ? 'Scan Sweep: ON' : 'Scan Sweep: OFF';
         phaseMs = animRefine ? 0 : 4000;
         if (!animRefine) progFill.style.width = '100%';
         updateHUD(!animRefine);
@@ -1644,8 +1681,8 @@
               progFill.style.width = ((phaseMs / CYCLE_TOTAL) * 100).toFixed(1) + '%';
             }
             const scanT = !animRefine ? 1.0
-              : (phaseMs < 2000 ? 0.0 : (phaseMs < 2900 ? (phaseMs - 2000) / 900 : 1.0));
-            const isRefined = scanT > 0.5;
+              : (phaseMs < 700 ? 0.0 : (phaseMs < 1950 ? (phaseMs - 700) / 1250 : 1.0));
+            const isRefined = scanT > 0.35;
             if (isRefined !== lastRefinedHud) {
               lastRefinedHud = isRefined;
               updateHUD(isRefined);
@@ -1655,7 +1692,6 @@
             const xyz = zObj.xyz;
             const n = xyz.length / 3;
             const arrL = zObj[baseZoom];
-            const arrB0 = zObj.b0;
             const arrBR = zObj.br;
             const scanZ = -1.05 + scanT * 2.1;
 
@@ -1678,15 +1714,16 @@
               const uR = cxR + x1 * scaleR, vR = cyR - (z * ce + y1 * se) * scaleR;
 
               bL[bi].push(uL, vL, arrL[i], 0);
-              const codeR = z <= scanZ ? arrBR[i] : arrB0[i];
+              // Sweep from Baseline error -> BONSAI clean emerald green!
+              const codeR = z <= scanZ ? arrBR[i] : arrL[i];
               const wave = scanT > 0 && scanT < 1 && Math.abs(z - scanZ) < 0.055 ? 1 : 0;
               bR[bi].push(uR, vR, codeR, wave);
             }
 
             ctxL.clearRect(0, 0, lw, lh);
             ctxR.clearRect(0, 0, rw, rh);
-            const ptFg = Math.max(2.2, Math.min(3.8, 2.75 * zoom));
-            const ptBg = Math.max(1.2, Math.min(2.0, 1.55 * zoom));
+            const ptFg = Math.max(2.6, Math.min(4.2, 3.05 * zoom));
+            const ptBg = Math.max(1.0, Math.min(1.7, 1.25 * zoom));
 
             for (let b = 0; b < N_BUCKETS; b++) {
               const aL = bL[b];
