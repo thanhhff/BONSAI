@@ -6,7 +6,8 @@
 
 **B**idirectional **O**rdered **N**eural **S**tate-space architecture for **A**utomatic and **I**nteractive tree segmentation
 
-[![Venue](https://img.shields.io/badge/Journal-IJCV%20(Under%20Review)-blue.svg)]()
+[![Project Page](https://img.shields.io/badge/Project-Webpage-1b4d3e.svg)](https://thanhhff.github.io/BONSAI/)
+[![Status](https://img.shields.io/badge/Paper-Under%20Review-blue.svg)]()
 [![Code Status](https://img.shields.io/badge/Code-Coming%20Soon-orange.svg)]()
 [![Platform](https://img.shields.io/badge/3Dtrees.earth-Community%20Platform-2e7d32.svg)](https://3dtrees.earth)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
